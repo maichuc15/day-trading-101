@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day Trading 101: Nguyên Tắc Giao Dịch Trong Ngày | David Borman - 1980 Books</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải Google Fonts: Be Vietnam Pro & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tải Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Be Vietnam Pro"', '"Inter"', 'sans-serif'],
+                    },
+                    colors: {
+                        emeraldBook: {
+                            50: '#ECFDF5',
+                            100: '#D1FAE5',
+                            200: '#A7F3D0',
+                            600: '#0D6E41',
+                            700: '#0A5C36',
+                            800: '#074428',
+                            900: '#042F1C',
+                        },
+                        ctaOrange: {
+                            500: '#F97316',
+                            600: '#EA580C',
+                            700: '#C2410C',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Hiệu ứng mô hình sách 3D sát nguyên bản bìa sách Day Trading 101 */
+        .book-stage {
+            perspective: 1300px;
+        }
+        .book-3d {
+            transform-style: preserve-3d;
+            transform: rotateY(-16deg) rotateX(4deg);
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.55s ease;
+            box-shadow:
+                22px 26px 48px -12px rgba(4, 47, 28, 0.28),
+                6px 10px 18px -4px rgba(17, 24, 39, 0.14);
+        }
+        .book-3d:hover {
+            transform: rotateY(-4deg) rotateX(1deg) translateY(-5px);
+            box-shadow:
+                12px 20px 38px -10px rgba(4, 47, 28, 0.32),
+                4px 8px 14px -3px rgba(17, 24, 39, 0.16);
+        }
+        .book-spine {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: -28px;
+            width: 28px;
+            background: linear-gradient(90deg, #074428 0%, #0A5C36 65%, #0D6E41 100%);
+            transform: rotateY(-90deg);
+            transform-origin: right center;
+            border-top-left-radius: 3px;
+            border-bottom-left-radius: 3px;
+        }
+        .book-pages {
+            position: absolute;
+            top: 4px;
+            bottom: 4px;
+            right: -13px;
+            width: 13px;
+            background: repeating-linear-gradient(
+                90deg,
+                #ffffff,
+                #ffffff 2px,
+                #e5e7eb 2px,
+                #e5e7eb 3.5px
+            );
+            transform: rotateY(90deg);
+            transform-origin: left center;
+        }
+
+        /* Nền họa tiết lưới báo chí tài chính nhẹ nhàng */
+        .editorial-grid-bg {
+            background-color: #ffffff;
+            background-image: 
+                linear-gradient(to right, rgba(10, 92, 54, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(10, 92, 54, 0.04) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+
+        /* Hiệu ứng nút CTA nổi bật */
+        @keyframes subtleGlow {
+            0%, 100% {
+                box-shadow: 0 10px 25px -5px rgba(234, 88, 12, 0.45), 0 0 0 0 rgba(234, 88, 12, 0.4);
+            }
+            50% {
+                box-shadow: 0 14px 32px -5px rgba(220, 38, 38, 0.52), 0 0 0 7px rgba(234, 88, 12, 0);
+            }
+        }
+        .btn-cta-primary {
+            background: linear-gradient(135deg, #F97316 0%, #EA580C 50%, #DC2626 100%);
+            animation: subtleGlow 2.8s infinite;
+        }
+        .btn-cta-primary:hover {
+            background: linear-gradient(135deg, #EA580C 0%, #DC2626 55%, #B91C1C 100%);
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-900 antialiased selection:bg-emeraldBook-100 selection:text-emeraldBook-800 pb-20 md:pb-0">
+
+    <!-- THANH THÔNG BÁO ĐẦU TRANG -->
+    <div class="bg-emeraldBook-700 text-white text-xs sm:text-sm py-2 px-4 text-center font-medium tracking-wide border-b border-emeraldBook-800">
+        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+            <span class="inline-flex items-center gap-1.5 font-bold">
+                <i class="ph-fill ph-seal-check text-emerald-300 text-base"></i>
+                ẤN BẢN CHÍNH HÃNG 1980 BOOKS & NXB TÀI CHÍNH
+            </span>
+            <span class="hidden sm:inline text-emerald-400">|</span>
+            <span>CẨM NANG GIAO DỊCH TRONG NGÀY DÀNH CHO NGƯỜI MỚI & TRADER THỰC CHIẾN</span>
+        </div>
+    </div>
+
+    <!-- 2. THANH ĐIỀU HƯỚNG TRÊN CÙNG (STICKY HEADER) -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <!-- Thương hiệu / Tên sách rút gọn -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-full bg-emeraldBook-700 text-white flex flex-col items-center justify-center font-black leading-none shadow-sm group-hover:bg-emeraldBook-600 transition-colors">
+                    <span class="text-[9px] tracking-tighter">DAY</span>
+                    <span class="text-xs">101</span>
+                </div>
+                <div>
+                    <span class="font-black text-gray-900 text-base sm:text-lg tracking-tight block leading-none">DAY TRADING 101</span>
+                    <span class="text-[11px] font-semibold text-emeraldBook-700 block mt-0.5">Nguyên Tắc Giao Dịch Trong Ngày</span>
+                </div>
+            </a>
+
+            <!-- Menu điều hướng nhanh trên Desktop -->
+            <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-gray-600">
+                <a href="#sai-lam" class="hover:text-emeraldBook-700 transition-colors">3 Sai lầm phổ biến</a>
+                <a href="#muoi-nguyen-tac" class="hover:text-emeraldBook-700 transition-colors">10 Điều tâm đắc</a>
+                <a href="#doc-gia" class="hover:text-emeraldBook-700 transition-colors">Đánh giá độc giả</a>
+                <a href="#dat-sach" class="hover:text-emeraldBook-700 transition-colors">Ưu đãi đặt sách</a>
+            </nav>
+
+            <!-- Nút CTA nhanh trên Header -->
+            <a href="https://s.shopee.vn/2gDCbUOk9t" target="_blank" rel="noopener noreferrer"
+                class="btn-cta-primary inline-flex items-center gap-1.5 text-white text-xs sm:text-sm font-extrabold px-4 sm:px-5 py-2.5 rounded-xl transition-all active:scale-95">
+                <i class="ph-fill ph-shopping-bag text-base"></i>
+                <span>MUA SÁCH NGAY</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- 3. HERO SECTION (MÀN HÌNH ĐẦU TIÊN) -->
+    <section class="editorial-grid-bg pt-8 pb-14 sm:pt-12 sm:pb-20 border-b border-gray-200 overflow-hidden">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-center">
+
+                <!-- Cột Trái: Nội dung thuyết phục & CTA (7 cột) -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <!-- Nhãn nổi bật -->
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emeraldBook-50 border border-emeraldBook-200 text-emeraldBook-700 text-xs sm:text-sm font-extrabold tracking-wide mb-5">
+                        <span class="w-2 h-2 rounded-full bg-emeraldBook-600 animate-pulse"></span>
+                        SÁCH TÀI CHÍNH THỰC CHIẾN • 1980 BOOKS
+                    </div>
+
+                    <!-- Tiêu đề lớn -->
+                    <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-black text-gray-900 leading-[1.18] tracking-tight mb-5">
+                        Làm Chủ Giao Dịch Theo Ngày Với <span class="text-emeraldBook-700 underline decoration-emeraldBook-200 decoration-4 underline-offset-4">Hướng Dẫn Dễ Hiểu Và Thực Tiễn</span>
+                    </h1>
+
+                    <!-- Câu mở đầu gây chú ý (Hook) đặt trong khung nổi bật -->
+                    <div class="bg-emeraldBook-50/90 border-l-4 border-emeraldBook-700 rounded-r-2xl p-4 sm:p-5 mb-6 shadow-sm text-left max-w-2xl mx-auto lg:mx-0">
+                        <div class="flex items-start gap-3">
+                            <i class="ph-fill ph-quotes text-2xl text-emeraldBook-700 shrink-0 mt-0.5"></i>
+                            <div>
+                                <p class="text-sm sm:text-base font-semibold text-gray-900 leading-relaxed">
+                                    “Hơn 80% nhà giao dịch trong ngày thua lỗ không phải vì thiếu công cụ phân tích, mà vì họ bước vào thị trường như một canh bạc thay vì một công việc kinh doanh có kỷ luật.”
+                                </p>
+                                <p class="text-xs font-bold text-emeraldBook-700 mt-1.5 uppercase tracking-wider">
+                                    — Trích từ Day Trading 101 • David Borman
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mô tả ngắn 3 giá trị cốt lõi từ bìa sách -->
+                    <ul class="space-y-2.5 text-left max-w-2xl mx-auto lg:mx-0 mb-8 text-sm sm:text-base text-gray-700">
+                        <li class="flex items-start gap-2.5">
+                            <i class="ph-fill ph-check-circle text-emeraldBook-600 text-xl shrink-0 mt-0.5"></i>
+                            <span><strong>Nắm bắt cơ hội từ biến động thị trường</strong> và xây dựng chiến lược mua bán linh hoạt theo từng phiên.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="ph-fill ph-check-circle text-emeraldBook-600 text-xl shrink-0 mt-0.5"></i>
+                            <span><strong>Hiểu rõ biểu đồ nến Nhật, công cụ và mô hình kỹ thuật</strong> để tối ưu điểm vào/ra lệnh chuẩn xác.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="ph-fill ph-check-circle text-emeraldBook-600 text-xl shrink-0 mt-0.5"></i>
+                            <span><strong>Ra quyết định nhanh, khai thác cơ hội ngắn hạn</strong> và gia tăng hiệu suất sinh lời bền vững.</span>
+                        </li>
+                    </ul>
+
+                    <!-- Cụm nút CTA lớn nổi bật -->
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3.5">
+                        <a href="https://s.shopee.vn/2gDCbUOk9t" target="_blank" rel="noopener noreferrer"
+                            class="btn-cta-primary inline-flex items-center justify-center gap-2.5 text-white font-black text-base sm:text-lg px-8 py-4 rounded-2xl transition-all hover:-translate-y-0.5 active:scale-95">
+                            <i class="ph-fill ph-shopping-bag text-2xl"></i>
+                            <span>MUA NGAY TRÊN SHOPEE</span>
+                            <i class="ph-bold ph-arrow-up-right text-lg"></i>
+                        </a>
+                        <a href="#muoi-nguyen-tac"
+                            class="inline-flex items-center justify-center gap-2 bg-white hover:bg-gray-50 text-gray-900 border-2 border-gray-300 hover:border-emeraldBook-700 font-bold text-sm sm:text-base px-6 py-3.5 rounded-2xl transition-all">
+                            <i class="ph-bold ph-list-numbers text-xl text-emeraldBook-700"></i>
+                            <span>Xem 10 nguyên tắc cốt lõi</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Cột Phải: Mô hình bìa sách 3D tương tác tái hiện chuẩn bố cục bìa Day Trading 101 (5 cột) -->
+                <div class="lg:col-span-5 flex justify-center items-center py-4">
+                    <div class="book-stage relative">
+                        <!-- Nhãn nổi góc trên phải -->
+                        <div class="absolute -top-3 -right-3 z-20 bg-ctaOrange-600 text-white px-3 py-1.5 rounded-xl font-black text-xs shadow-lg border-2 border-white rotate-6">
+                            SÁCH MỚI • BẢN QUYỀN
+                        </div>
+
+                        <!-- Bìa sách 3D thiết kế chuẩn bố cục lưới báo chí của Day Trading 101 -->
+                        <div class="book-3d relative w-[285px] sm:w-[315px] bg-white border border-gray-300 rounded-r-xl rounded-l-sm p-4 sm:p-5 select-none">
+                            <!-- Gáy sách xanh lục bảo -->
+                            <div class="book-spine flex items-center justify-center">
+                                <span class="text-[9px] font-extrabold text-white tracking-widest uppercase [writing-mode:vertical-rl] rotate-180">
+                                    DAY TRADING 101 • DAVID BORMAN
+                                </span>
+                            </div>
+                            <!-- Cạnh trang sách -->
+                            <div class="book-pages"></div>
+
+                            <!-- Hàng 1 trên bìa: Vòng tròn xanh lục bảo + 3 Túi tiền $ -->
+                            <div class="grid grid-cols-12 border-b border-gray-300 pb-3">
+                                <div class="col-span-6 flex items-center justify-center pr-2 border-r border-gray-300">
+                                    <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-emeraldBook-700 text-white flex flex-col items-center justify-center text-center leading-none shadow-inner">
+                                        <span class="text-base sm:text-lg font-black tracking-tight">DAY</span>
+                                        <span class="text-sm sm:text-base font-black tracking-tight mt-0.5">TRADING</span>
+                                        <span class="text-2xl sm:text-3xl font-black mt-0.5">101</span>
+                                    </div>
+                                </div>
+                                <div class="col-span-6 pl-2.5 flex flex-col justify-between">
+                                    <!-- Minh họa SVG 3 túi tiền $ -->
+                                    <div class="flex items-center justify-center py-1">
+                                        <svg viewBox="0 0 110 54" class="w-24 h-12">
+                                            <!-- Túi tiền trái -->
+                                            <g transform="translate(8, 2)">
+                                                <path d="M12 10 C8 4, 24 4, 20 10 C28 14, 30 34, 16 34 C2 34, 4 14, 12 10 Z" fill="#f3f4f6" stroke="#111827" stroke-width="1.5"/>
+                                                <line x1="11" y1="10" x2="21" y2="10" stroke="#111827" stroke-width="1.5"/>
+                                                <text x="16" y="26" text-anchor="middle" font-size="13" font-weight="900" fill="#111827">$</text>
+                                            </g>
+                                            <!-- Túi tiền phải -->
+                                            <g transform="translate(68, 2)">
+                                                <path d="M12 10 C8 4, 24 4, 20 10 C28 14, 30 34, 16 34 C2 34, 4 14, 12 10 Z" fill="#f3f4f6" stroke="#111827" stroke-width="1.5"/>
+                                                <line x1="11" y1="10" x2="21" y2="10" stroke="#111827" stroke-width="1.5"/>
+                                                <text x="16" y="26" text-anchor="middle" font-size="13" font-weight="900" fill="#111827">$</text>
+                                            </g>
+                                            <!-- Túi tiền giữa phía dưới -->
+                                            <g transform="translate(38, 16)">
+                                                <path d="M12 10 C8 4, 24 4, 20 10 C28 14, 30 34, 16 34 C2 34, 4 14, 12 10 Z" fill="#e5e7eb" stroke="#111827" stroke-width="1.5"/>
+                                                <line x1="11" y1="10" x2="21" y2="10" stroke="#111827" stroke-width="1.5"/>
+                                                <text x="16" y="26" text-anchor="middle" font-size="13" font-weight="900" fill="#111827">$</text>
+                                            </g>
+                                        </svg>
+                                    </div>
+                                    <p class="text-[9px] font-semibold text-gray-700 leading-tight border-t border-gray-300 pt-1.5">
+                                        Làm chủ giao dịch theo ngày với hướng dẫn dễ hiểu và thực tiễn
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Hàng 2 trên bìa: Tiêu đề chính cỡ lớn -->
+                            <div class="py-3 text-center border-b border-gray-300">
+                                <p class="text-2xl sm:text-[28px] font-black text-gray-900 leading-none tracking-tight">
+                                    NGUYÊN TẮC
+                                </p>
+                                <p class="text-xl sm:text-[23px] font-black text-emeraldBook-700 leading-tight tracking-tight mt-1">
+                                    GIAO DỊCH TRONG NGÀY
+                                </p>
+                            </div>
+
+                            <!-- Hàng 3 trên bìa: Bố cục 2 cột Quả địa cầu + Mô tả + Nến Nhật + Bò tót (Bull) -->
+                            <div class="grid grid-cols-12 border-b border-gray-300 text-left">
+                                <!-- Cột trái: Quả địa cầu + Text -->
+                                <div class="col-span-5 pr-2 py-2.5 border-r border-gray-300 flex flex-col justify-between">
+                                    <div class="flex justify-center my-1">
+                                        <svg viewBox="0 0 60 60" class="w-12 h-12">
+                                            <circle cx="30" cy="30" r="22" fill="#f9fafb" stroke="#111827" stroke-width="1.4"/>
+                                            <path d="M30 8 A22 22 0 0 1 30 52 Z" fill="#d1d5db"/>
+                                            <ellipse cx="30" cy="30" rx="11" ry="22" fill="none" stroke="#111827" stroke-width="1"/>
+                                            <line x1="8" y1="30" x2="52" y2="30" stroke="#111827" stroke-width="1"/>
+                                            <line x1="12" y1="19" x2="48" y2="19" stroke="#111827" stroke-width="0.8"/>
+                                            <line x1="12" y1="41" x2="48" y2="41" stroke="#111827" stroke-width="0.8"/>
+                                            <line x1="22" y1="4" x2="38" y2="56" stroke="#111827" stroke-width="1.2"/>
+                                        </svg>
+                                    </div>
+                                    <p class="text-[8.5px] font-semibold text-gray-800 leading-snug mt-1">
+                                        Ra quyết định nhanh, khai thác cơ hội ngắn hạn và gia tăng hiệu suất sinh lời
+                                    </p>
+                                </div>
+
+                                <!-- Cột phải: 2 dòng mô tả + Nến Nhật & Bò tót -->
+                                <div class="col-span-7 flex flex-col justify-between">
+                                    <div class="p-2 border-b border-gray-300">
+                                        <p class="text-[8.5px] font-semibold text-gray-800 leading-snug">
+                                            Nắm bắt cơ hội từ biến động thị trường và xây dựng chiến lược mua bán linh hoạt
+                                        </p>
+                                    </div>
+                                    <div class="p-2 border-b border-gray-300">
+                                        <p class="text-[8.5px] font-semibold text-gray-800 leading-snug">
+                                            Hiểu rõ biểu đồ nến Nhật, công cụ và mô hình kỹ thuật để tối ưu hiệu quả giao dịch
+                                        </p>
+                                    </div>
+                                    <!-- Nến Nhật + Chú bò tót (Bull) -->
+                                    <div class="grid grid-cols-12 items-center py-1.5 px-1.5">
+                                        <!-- Nến Nhật & Mũi tên tăng -->
+                                        <div class="col-span-5 flex justify-center border-r border-gray-300 pr-1">
+                                            <svg viewBox="0 0 46 38" class="w-10 h-8">
+                                                <line x1="8" y1="4" x2="8" y2="24" stroke="#111827" stroke-width="1.2"/>
+                                                <rect x="5" y="8" width="6" height="10" fill="#111827"/>
+                                                <line x1="18" y1="12" x2="18" y2="34" stroke="#111827" stroke-width="1.2"/>
+                                                <rect x="15" y="16" width="6" height="12" fill="#111827"/>
+                                                <line x1="28" y1="14" x2="28" y2="34" stroke="#111827" stroke-width="1.2"/>
+                                                <rect x="25" y="18" width="6" height="12" fill="#ffffff" stroke="#111827" stroke-width="1.2"/>
+                                                <!-- Mũi tên tăng -->
+                                                <path d="M39 28 L39 10 L35 14 M39 10 L43 14" fill="none" stroke="#111827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </div>
+                                        <!-- Biểu tượng Bò tót (Bull Market) -->
+                                        <div class="col-span-7 pl-1.5 flex flex-col items-center justify-center">
+                                            <svg viewBox="0 0 76 38" class="w-16 h-8">
+                                                <!-- Thân bò tót tối giản kiểu khắc nét báo chí -->
+                                                <path d="M16 14 C22 10, 44 10, 56 15 L62 24 L59 34 L55 34 L55 25 L26 25 L24 34 L20 34 L21 24 L14 21 Z" fill="#374151"/>
+                                                <!-- Đầu & Sừng bò -->
+                                                <path d="M14 14 L8 18 L12 22 L17 20 Z" fill="#111827"/>
+                                                <path d="M11 14 Q6 9 10 6" fill="none" stroke="#111827" stroke-width="1.8" stroke-linecap="round"/>
+                                                <!-- Đuôi -->
+                                                <path d="M62 17 Q68 22 66 29" fill="none" stroke="#111827" stroke-width="1.3"/>
+                                                <line x1="6" y1="35" x2="70" y2="35" stroke="#9ca3af" stroke-width="1" stroke-dasharray="2,2"/>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Hàng 4 trên bìa: Logo 1980 Books, NXB Tài Chính & Tác giả -->
+                            <div class="pt-2.5 flex items-center justify-between gap-1.5">
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                    <span class="bg-emeraldBook-800 text-white text-[7.5px] font-black px-1.5 py-1 rounded-sm leading-none text-center">
+                                        1980<br>BOOKS
+                                    </span>
+                                    <span class="border border-red-600 text-red-700 text-[7px] font-extrabold px-1 py-0.5 rounded-sm leading-tight">
+                                        NXB<br>TÀI CHÍNH
+                                    </span>
+                                </div>
+                                <div class="text-right">
+                                    <span class="text-xs sm:text-sm font-extrabold text-emeraldBook-700 tracking-tight">DAVID BORMAN</span>
+                                    <span class="text-[8px] text-gray-600 block">Trương Tuấn <em>dịch</em></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. PHẦN VẤN ĐỀ & ĐỒNG CẢM (3 SAI LẦM PHỔ BIẾN) -->
+    <section id="sai-lam" class="py-14 sm:py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-emeraldBook-700 bg-emeraldBook-50 border border-emeraldBook-200 px-3.5 py-1.5 rounded-full">
+                    Nhận diện lỗ hổng giao dịch
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-black text-gray-900 mt-3.5">
+                    3 Sai Lầm Khiến Người Mới Giao Dịch Trong Ngày Dễ Cháy Tài Khoản
+                </h2>
+                <p class="text-gray-600 mt-3 text-sm sm:text-base">
+                    Trước khi tìm kiếm lợi nhuận trên thị trường biến động từng phút, bạn cần nhận diện và loại bỏ 3 cái bẫy tâm lý kinh điển dưới đây:
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Sai lầm 1 -->
+                <div class="bg-white border border-gray-200 hover:border-emeraldBook-600 rounded-2xl p-6 sm:p-7 shadow-sm hover:shadow-md transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-red-50 border border-red-100 text-red-600 flex items-center justify-center mb-5">
+                        <i class="ph-bold ph-lightning text-2xl"></i>
+                    </div>
+                    <span class="text-xs font-extrabold text-red-600 uppercase tracking-wider">Sai lầm #01</span>
+                    <h3 class="text-lg font-extrabold text-gray-900 mt-1 mb-2.5">
+                        Vào lệnh theo cảm xúc FOMO
+                    </h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        Thấy giá tăng mạnh mới vội vàng lao vào mua đuổi vì sợ lỡ tàu, không có điểm dừng lỗ rõ ràng và biến một quyết định thiếu tính toán thành khoản lỗ nặng ngay trong phiên.
+                    </p>
+                </div>
+
+                <!-- Sai lầm 2 -->
+                <div class="bg-white border border-gray-200 hover:border-emeraldBook-600 rounded-2xl p-6 sm:p-7 shadow-sm hover:shadow-md transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-100 text-amber-600 flex items-center justify-center mb-5">
+                        <i class="ph-bold ph-moon-stars text-2xl"></i>
+                    </div>
+                    <span class="text-xs font-extrabold text-amber-600 uppercase tracking-wider">Sai lầm #02</span>
+                    <h3 class="text-lg font-extrabold text-gray-900 mt-1 mb-2.5">
+                        Giữ lệnh lỗ qua đêm chịu rủi ro tin tức
+                    </h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        Không dám cắt lỗ đúng kỷ luật mà chuyển từ giao dịch ngắn hạn sang "gồng lỗ" qua đêm, khiến tài khoản phơi mình trước những khoảng trống giá (Gap) bất ngờ vào sáng hôm sau.
+                    </p>
+                </div>
+
+                <!-- Sai lầm 3 -->
+                <div class="bg-white border border-gray-200 hover:border-emeraldBook-600 rounded-2xl p-6 sm:p-7 shadow-sm hover:shadow-md transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-emeraldBook-50 border border-emeraldBook-100 text-emeraldBook-700 flex items-center justify-center mb-5">
+                        <i class="ph-bold ph-chart-line-up text-2xl"></i>
+                    </div>
+                    <span class="text-xs font-extrabold text-emeraldBook-700 uppercase tracking-wider">Sai lầm #03</span>
+                    <h3 class="text-lg font-extrabold text-gray-900 mt-1 mb-2.5">
+                        Nhồi nhét quá nhiều chỉ báo rối rắm
+                    </h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        Phủ kín biểu đồ bằng hàng chục đường chỉ báo mâu thuẫn nhau dẫn đến tê liệt phân tích, bỏ qua tín hiệu thuần túy nhất từ hành động giá, nến Nhật và khối lượng.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. PHẦN 10 ĐIỀU TÂM ĐẮC NHẤT TỪ CUỐN SÁCH (CÓ NÚT COPY HOẠT ĐỘNG) -->
+    <section id="muoi-nguyen-tac" class="py-16 sm:py-24 bg-emeraldBook-50/60 border-y border-gray-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-white bg-emeraldBook-700 px-3.5 py-1.5 rounded-full">
+                    Đúc kết tinh hoa • David Borman
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-black text-gray-900 mt-4">
+                    10 Điều Tâm Đắc Nhất Từ Cuốn Sách
+                </h2>
+                <p class="text-gray-600 mt-3 text-sm sm:text-base">
+                    Bấm nút <strong class="text-emeraldBook-700">“Sao chép”</strong> ở bất kỳ thẻ nào để lưu lại bộ nguyên tắc vàng này vào ghi chú cá nhân trước mỗi phiên giao dịch.
+                </p>
+            </div>
+
+            <!-- Danh sách 10 thẻ nguyên tắc -->
+            <div id="principles-container" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- Render tự động bằng JavaScript -->
+            </div>
+
+            <!-- Banner kêu gọi hành động ngay dưới 10 nguyên tắc -->
+            <div class="mt-12 bg-white border-2 border-emeraldBook-700 rounded-3xl p-6 sm:p-8 shadow-md flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+                <div>
+                    <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-emeraldBook-700 bg-emeraldBook-50 px-3 py-1 rounded-full mb-2">
+                        <i class="ph-fill ph-book-bookmark"></i> Nâng cấp hệ thống giao dịch của bạn
+                    </span>
+                    <h3 class="text-xl sm:text-2xl font-black text-gray-900">
+                        Sở Hữu Trọn Bộ Phương Pháp Giao Dịch Trong Ngày Thực Tiễn
+                    </h3>
+                    <p class="text-sm text-gray-600 mt-1">
+                        Đặt mua ngay bản in chính hãng từ 1980 Books trên Shopee để áp dụng từng biểu đồ mẫu vào thực tế.
+                    </p>
+                </div>
+                <a href="https://s.shopee.vn/2gDCbUOk9t" target="_blank" rel="noopener noreferrer"
+                    class="btn-cta-primary shrink-0 inline-flex items-center justify-center gap-2 text-white font-black text-base px-7 py-4 rounded-2xl transition-all hover:-translate-y-0.5 active:scale-95 w-full md:w-auto">
+                    <i class="ph-fill ph-shopping-bag text-xl"></i>
+                    <span>MUA NGAY TRÊN SHOPEE</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. PHẦN ĐỐI TƯỢNG ĐỘC GIẢ & ĐÁNH GIÁ THỰC TẾ -->
+    <section id="doc-gia" class="py-16 sm:py-24 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <!-- Phần 6A: Cuốn sách này dành cho ai? -->
+            <div class="bg-gray-900 text-white rounded-3xl p-6 sm:p-10 mb-14 shadow-lg">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-5">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-300 bg-emeraldBook-900 border border-emeraldBook-700 px-3 py-1 rounded-full">
+                            Đối tượng độc giả
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-black mt-3 leading-tight">
+                            Cuốn Sách Này Được Viết Dành Riêng Cho Ai?
+                        </h2>
+                        <p class="text-sm sm:text-base text-gray-300 mt-3 leading-relaxed">
+                            Không dùng thuật ngữ đánh đố, tác giả David Borman dẫn dắt người đọc đi từ nền tảng tư duy đến thực hành biểu đồ rõ ràng.
+                        </p>
+                    </div>
+
+                    <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="bg-gray-800/90 border border-gray-700 rounded-2xl p-5">
+                            <div class="w-10 h-10 rounded-xl bg-emeraldBook-700 text-white flex items-center justify-center mb-3">
+                                <i class="ph-bold ph-student text-xl"></i>
+                            </div>
+                            <h3 class="font-extrabold text-base text-white mb-1.5">Nhà đầu tư F0 mới nhập cuộc</h3>
+                            <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                                Muốn hiểu đúng bản chất giao dịch trong ngày, cách đọc nến Nhật, xác định xu hướng và tránh mất tiền oan ngay từ những lệnh đầu tiên.
+                            </p>
+                        </div>
+
+                        <div class="bg-gray-800/90 border border-gray-700 rounded-2xl p-5">
+                            <div class="w-10 h-10 rounded-xl bg-emeraldBook-700 text-white flex items-center justify-center mb-3">
+                                <i class="ph-bold ph-sliders-horizontal text-xl"></i>
+                            </div>
+                            <h3 class="font-extrabold text-base text-white mb-1.5">Trader muốn chuẩn hóa kỷ luật</h3>
+                            <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                                Đã có kinh nghiệm giao dịch nhưng kết quả trồi sụt thất thường, cần xây dựng quy tắc quản trị vốn 1%–2% và nhật ký giao dịch bài bản.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phần 6B: 3 Đánh giá 5 sao thực tế từ độc giả -->
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-emeraldBook-700 bg-emeraldBook-50 px-3 py-1 rounded-full">
+                    Phản hồi từ cộng đồng đọc sách
+                </span>
+                <h3 class="text-2xl sm:text-3xl font-black text-gray-900 mt-3">
+                    Độc Giả Nói Gì Sau Khi Đọc Day Trading 101?
+                </h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Review 1 -->
+                <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-1 text-amber-400 text-base mb-3">
+                            <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                        </div>
+                        <p class="text-sm text-gray-700 leading-relaxed italic mb-4">
+                            “Sách trình bày cực kỳ mạch lạc, không lan man lý thuyết suông. Phần giải thích về tỷ lệ Risk/Reward và quy tắc đóng vị thế trước giờ đóng cửa giúp mình bỏ hẳn thói quen gồng lỗ qua đêm.”
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-3 border-t border-gray-200">
+                        <div class="w-9 h-9 rounded-full bg-emeraldBook-700 text-white font-bold text-xs flex items-center justify-center">MQ</div>
+                        <div>
+                            <p class="text-xs font-extrabold text-gray-900">Minh Quân</p>
+                            <p class="text-[11px] text-gray-500">Nhà đầu tư cá nhân • TP.HCM</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-1 text-amber-400 text-base mb-3">
+                            <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                        </div>
+                        <p class="text-sm text-gray-700 leading-relaxed italic mb-4">
+                            “Mình mới tìm hiểu phân tích kỹ thuật được 3 tháng, đọc cuốn này thấy vỡ ra rất nhiều về cách đọc nến Nhật và nhận diện khung giờ vàng giao dịch. Bản dịch của 1980 Books mượt và dễ hiểu.”
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-3 border-t border-gray-200">
+                        <div class="w-9 h-9 rounded-full bg-emeraldBook-700 text-white font-bold text-xs flex items-center justify-center">TH</div>
+                        <div>
+                            <p class="text-xs font-extrabold text-gray-900">Thu Hà</p>
+                            <p class="text-[11px] text-gray-500">Độc giả • Hà Nội</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-1 text-amber-400 text-base mb-3">
+                            <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                        </div>
+                        <p class="text-sm text-gray-700 leading-relaxed italic mb-4">
+                            “Chương viết về kiểm soát FOMO và ghi chép Nhật ký giao dịch thực sự đáng giá. Từ ngày áp dụng quy tắc rủi ro tối đa 2% vốn mỗi lệnh, tâm lý khi nhìn bảng điện nhẹ nhàng hơn hẳn.”
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-3 border-t border-gray-200">
+                        <div class="w-9 h-9 rounded-full bg-emeraldBook-700 text-white font-bold text-xs flex items-center justify-center">ĐN</div>
+                        <div>
+                            <p class="text-xs font-extrabold text-gray-900">Đức Nam</p>
+                            <p class="text-[11px] text-gray-500">Trader phái sinh • Đà Nẵng</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. KHUNG CHỐT ĐƠN CUỐI TRANG (CTA BOX) -->
+    <section id="dat-sach" class="py-16 sm:py-24 bg-gradient-to-b from-emeraldBook-50/80 to-white border-t border-gray-200">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="bg-white border-2 border-emeraldBook-700 rounded-3xl shadow-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+                
+                <!-- Cột thông tin xuất bản (5 cột) -->
+                <div class="lg:col-span-5 bg-emeraldBook-800 text-white p-6 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-emerald-200 bg-emeraldBook-900 px-3 py-1 rounded-full mb-4">
+                            <i class="ph-fill ph-seal-check"></i> SÁCH BẢN QUYỀN CHÍNH HÃNG
+                        </span>
+                        <h2 class="text-2xl font-black leading-snug">
+                            Day Trading 101: Nguyên Tắc Giao Dịch Trong Ngày
+                        </h2>
+                        <p class="text-sm text-emerald-100 mt-2">
+                            Tác giả: <strong>David Borman</strong> • Dịch giả: <strong>Trương Tuấn</strong>
+                        </p>
+
+                        <div class="mt-6 pt-5 border-t border-emeraldBook-700 space-y-2.5 text-xs sm:text-sm text-emerald-50">
+                            <div class="flex justify-between">
+                                <span class="text-emerald-300">Đơn vị phát hành:</span>
+                                <strong class="font-bold">1980 Books</strong>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-emerald-300">Nhà xuất bản:</span>
+                                <strong class="font-bold">NXB Tài Chính</strong>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-emerald-300">Hình thức bìa:</span>
+                                <strong class="font-bold">Bìa mềm, in sắc nét</strong>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-emerald-300">Tình trạng:</span>
+                                <strong class="font-bold text-emerald-300">Còn hàng • Giao ngay</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 bg-emeraldBook-900/90 border border-emeraldBook-700 rounded-2xl p-4 text-xs text-emerald-100 leading-relaxed">
+                        <i class="ph-fill ph-info text-emerald-300 mr-1"></i>
+                        Một quyết định đầu tư kiến thức đúng đắn hôm nay giúp bạn tiết kiệm hàng chục lần học phí sai lầm trên thị trường.
+                    </div>
+                </div>
+
+                <!-- Cột Cam kết & Nút Đặt Sách Shopee (7 cột) -->
+                <div class="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-center">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-ctaOrange-600 mb-2">
+                        Đặt mua trực tuyến tiện lợi & an tâm
+                    </span>
+                    <h3 class="text-2xl sm:text-3xl font-black text-gray-900 leading-tight mb-3">
+                        Sẵn Sàng Bắt Đầu Hành Trình Giao Dịch Có Kỷ Luật?
+                    </h3>
+                    <p class="text-sm sm:text-base text-gray-600 leading-relaxed mb-6">
+                        Bấm nút bên dưới để mở trang sản phẩm chính hãng trên Shopee, áp dụng mã miễn phí vận chuyển và nhận sách tận tay.
+                    </p>
+
+                    <!-- 3 Cam kết giao hàng & chất lượng -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-7">
+                        <div class="bg-gray-50 border border-gray-200 rounded-2xl p-3.5 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-emeraldBook-700 text-white flex items-center justify-center shrink-0">
+                                <i class="ph-fill ph-seal-check text-xl"></i>
+                            </div>
+                            <div>
+                                <span class="block text-xs font-extrabold text-gray-900">Chính Hãng 100%</span>
+                                <span class="text-[11px] text-gray-500">1980 Books phát hành</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-gray-50 border border-gray-200 rounded-2xl p-3.5 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-emeraldBook-700 text-white flex items-center justify-center shrink-0">
+                                <i class="ph-fill ph-truck text-xl"></i>
+                            </div>
+                            <div>
+                                <span class="block text-xs font-extrabold text-gray-900">Giao Hàng Nhanh</span>
+                                <span class="text-[11px] text-gray-500">Vận chuyển toàn quốc</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-gray-50 border border-gray-200 rounded-2xl p-3.5 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-emeraldBook-700 text-white flex items-center justify-center shrink-0">
+                                <i class="ph-fill ph-package text-xl"></i>
+                            </div>
+                            <div>
+                                <span class="block text-xs font-extrabold text-gray-900">Bọc Chống Sốc</span>
+                                <span class="text-[11px] text-gray-500">Đóng gói kỹ, nguyên seal</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Nút bấm lớn đặt sách chính hãng trên Shopee -->
+                    <a href="https://s.shopee.vn/2gDCbUOk9t" target="_blank" rel="noopener noreferrer"
+                        class="btn-cta-primary w-full text-white font-black text-base sm:text-xl py-4 sm:py-5 px-6 rounded-2xl transition-all hover:-translate-y-0.5 active:scale-[0.99] flex items-center justify-center gap-3 text-center">
+                        <i class="ph-fill ph-shopping-bag text-2xl sm:text-3xl"></i>
+                        <span>ĐẶT SÁCH CHÍNH HÃNG TRÊN SHOPEE</span>
+                        <i class="ph-bold ph-arrow-right text-xl"></i>
+                    </a>
+
+                    <p class="text-center text-xs text-gray-500 mt-4 font-medium">
+                        Hỗ trợ thanh toán khi nhận hàng (COD) • Áp dụng đầy đủ Voucher Freeship của Shopee
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-900 text-gray-400 py-10 text-center text-xs sm:text-sm px-4 border-t border-gray-800">
+        <div class="max-w-6xl mx-auto">
+            <p class="font-extrabold text-white text-base mb-1">DAY TRADING 101 — NGUYÊN TẮC GIAO DỊCH TRONG NGÀY</p>
+            <p>Tác giả: David Borman • Dịch giả: Trương Tuấn • Đơn vị phát hành: 1980 Books & NXB Tài Chính</p>
+            <p class="mt-4 text-gray-500 text-xs">© 2026 Trang giới thiệu sách tài chính thực chiến.</p>
+        </div>
+    </footer>
+
+    <!-- 8. THANH NÚT CỐ ĐỊNH Ở CẠNH DƯỚI ĐIỆN THOẠI (MOBILE STICKY CTA) -->
+    <div class="fixed bottom-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md border-t border-gray-200 p-3 flex items-center justify-between gap-3 md:hidden shadow-[0_-4px_20px_rgba(0,0,0,0.08)]">
+        <div class="min-w-0">
+            <span class="text-xs font-black text-gray-900 block truncate">DAY TRADING 101</span>
+            <span class="text-[11px] font-semibold text-emeraldBook-700 block truncate">1980 Books • Giao nhanh</span>
+        </div>
+        <a href="https://s.shopee.vn/2gDCbUOk9t" target="_blank" rel="noopener noreferrer"
+            class="btn-cta-primary inline-flex items-center gap-1.5 text-white font-black text-xs sm:text-sm px-5 py-3 rounded-xl active:scale-95 shrink-0">
+            <i class="ph-fill ph-shopping-bag text-base"></i>
+            <span>MUA NGAY</span>
+        </a>
+    </div>
+
+    <!-- TOAST THÔNG BÁO SAO CHÉP NGUYÊN TẮC -->
+    <div id="copy-toast" class="fixed bottom-20 md:bottom-6 right-4 sm:right-6 z-50 bg-gray-900 text-white text-xs sm:text-sm font-bold px-4 py-3 rounded-xl shadow-xl flex items-center gap-2 opacity-0 pointer-events-none translate-y-2 transition-all duration-300 border border-gray-700">
+        <i class="ph-fill ph-check-circle text-emerald-400 text-lg"></i>
+        <span>Đã sao chép nguyên tắc!</span>
+    </div>
+
+    <!-- JAVASCRIPT: RENDER 10 NGUYÊN TẮC & XỬ LÝ COPY CLIPBOARD -->
+    <script>
+        const tenPrinciples = [
+            {
+                num: "01",
+                title: "Không giữ lệnh qua đêm (Đóng toàn bộ vị thế trước khi thị trường đóng cửa)",
+                desc: "Nguyên tắc sống còn của Day Trading là tất toán mọi giao dịch trước khi kết thúc phiên. Việc này giúp bạn loại bỏ hoàn toàn rủi ro từ những tin tức bất ngờ xảy ra ban đêm khiến giá mở cửa hôm sau nhảy vọt hoặc sập mạnh (gap)."
+            },
+            {
+                num: "02",
+                title: "Quản trị rủi ro quan trọng hơn việc tìm điểm vào lệnh (Quy tắc 1%–2% vốn)",
+                desc: "Người mới thường chỉ lo tìm điểm mua để thắng lệnh, trong khi dân chuyên nghiệp luôn tính toán trước: “Nếu sai, mình mất bao nhiêu?”. Quy tắc vàng là không bao giờ mạo hiểm quá 1%–2% tổng vốn cho một giao dịch duy nhất."
+            },
+            {
+                num: "03",
+                title: "Biến động (Volatility) và Thanh khoản (Liquidity) là “oxy” của Day Trader",
+                desc: "Đầu tư dài hạn sợ biến động, nhưng giao dịch trong ngày lại cần biến động để kiếm chênh lệch giá. Chỉ nên giao dịch ở những mã có thanh khoản cao để đảm bảo lệnh khớp ngay lập tức và thoát hàng dễ dàng."
+            },
+            {
+                num: "04",
+                title: "Đọc vị hành động giá qua Biểu đồ nến Nhật (Candlestick)",
+                desc: "Thay vì nhồi nhét hàng chục chỉ báo rối rắm, hãy tập trung đọc tâm lý phe mua (Bò) và phe bán (Gấu) thông qua các mô hình nến đảo chiều, nến tiếp diễn cơ bản kết hợp với vùng Hỗ trợ và Kháng cự."
+            },
+            {
+                num: "05",
+                title: "Chỉ giao dịch theo kế hoạch đã định sẵn (Plan the trade, trade the plan)",
+                desc: "Mọi quyết định về điểm vào lệnh (Entry), điểm cắt lỗ (Stop-loss) và điểm chốt lời (Take-profit) phải được xác định rõ ràng trước khi bấm nút đặt lệnh. Tuyệt đối không dời điểm cắt lỗ ra xa hơn chỉ để hy vọng giá quay đầu."
+            },
+            {
+                num: "06",
+                title: "Tỷ lệ Rủi ro / Lợi nhuận (Risk/Reward) tối thiểu 1:2 hoặc 1:3",
+                desc: "Bạn không cần thắng 80–90% số lệnh để có lãi. Nếu mỗi lần sai bạn chỉ mất 1 đồng nhưng mỗi lần đúng bạn thu về 3 đồng, bạn chỉ cần thắng 40% số lệnh là tài khoản đã tăng trưởng bền vững."
+            },
+            {
+                num: "07",
+                title: "Kiểm soát “FOMO” (Sợ bỏ lỡ) và giao dịch trả thù (Revenge Trading)",
+                desc: "Thị trường luôn mở cửa vào ngày mai. Việc cố gắng lao vào đuổi theo một cây nến đã tăng quá mạnh hoặc liên tục vào lệnh lớn để gỡ gạc ngay sau một chuỗi thua lỗ là con đường nhanh nhất làm cháy tài khoản."
+            },
+            {
+                num: "08",
+                title: "Khung giờ vàng trong ngày (1–2 giờ đầu phiên & 1 giờ cuối phiên)",
+                desc: "Thời điểm biến động mạnh và nhiều cơ hội rõ nét nhất thường tập trung vào 1–2 giờ đầu phiên mở cửa và 1 giờ cuối trước khi đóng cửa — thời điểm giữa phiên thường đi ngang và dễ dính bẫy nhiễu."
+            },
+            {
+                num: "09",
+                title: "Ghi chép Nhật ký giao dịch (Trading Journal)",
+                desc: "Mỗi lệnh giao dịch (dù thắng hay thua) đều cần được ghi lại lý do vào lệnh, trạng thái cảm xúc lúc đó và kết quả. Đây là cách duy nhất giúp bạn nhận ra những sai lầm lặp đi lặp lại của bản thân để sửa chữa."
+            },
+            {
+                num: "10",
+                title: "Bắt đầu nhỏ để tồn tại trước khi nghĩ đến làm giàu",
+                desc: "Hãy luyện tập trên tài khoản mô phỏng (Demo) hoặc đi vốn cực nhỏ cho đến khi chứng minh được hệ thống của mình có lãi ổn định qua ít nhất vài chục lệnh, sau đó mới nâng dần quy mô vốn."
+            }
+        ];
+
+        const container = document.getElementById('principles-container');
+
+        tenPrinciples.forEach((item) => {
+            const card = document.createElement('div');
+            card.className = "bg-white border border-gray-200 hover:border-emeraldBook-700 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between";
+            
+            const safeTitle = item.title.replace(/'/g, "\\'");
+            const safeDesc = item.desc.replace(/'/g, "\\'");
+
+            card.innerHTML = `
+                <div>
+                    <div class="flex items-center justify-between gap-3 mb-3.5">
+                        <span class="inline-flex items-center justify-center px-3 py-1 rounded-lg bg-emeraldBook-700 text-white font-black text-xs tracking-wider">
+                            NGUYÊN TẮC ${item.num}
+                        </span>
+                        <button type="button" onclick="copyPrinciple('${item.num}', '${safeTitle}', '${safeDesc}')"
+                            class="inline-flex items-center gap-1.5 text-xs font-bold text-gray-600 hover:text-emeraldBook-700 bg-gray-100 hover:bg-emeraldBook-50 border border-gray-200 hover:border-emeraldBook-200 px-3 py-1.5 rounded-xl transition-colors cursor-pointer">
+                            <i class="ph-bold ph-copy text-sm"></i>
+                            <span>Sao chép</span>
+                        </button>
+                    </div>
+                    <h3 class="text-base sm:text-lg font-extrabold text-gray-900 mb-2.5 leading-snug">
+                        ${item.title}
+                    </h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        ${item.desc}
+                    </p>
+                </div>
+            `;
+            container.appendChild(card);
+        });
+
+        function copyPrinciple(num, title, desc) {
+            const textToCopy = `[Nguyên tắc ${num} - Sách Day Trading 101 | David Borman]\n${title}\n${desc}`;
+            
+            const tempTextarea = document.createElement('textarea');
+            tempTextarea.value = textToCopy;
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempTextarea);
+
+            const toast = document.getElementById('copy-toast');
+            toast.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
+            
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
